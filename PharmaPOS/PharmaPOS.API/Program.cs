@@ -29,7 +29,26 @@ builder.Host.UseSerilog();
 builder.Services.AddInfrastructure(builder.Configuration);
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(c =>
+{
+    c.AddSecurityDefinition("oauth2", new Microsoft.OpenApi.OpenApiSecurityScheme
+    {
+        Type = Microsoft.OpenApi.SecuritySchemeType.OAuth2,
+        Flows = new Microsoft.OpenApi.OpenApiOAuthFlows
+        {
+            Password = new Microsoft.OpenApi.OpenApiOAuthFlow
+            {
+                TokenUrl = new Uri($"{builder.Configuration["Keycloak:Authority"]}/protocol/openid-connect/token"),
+            }
+        }
+    });
+    c.AddSecurityRequirement(doc =>
+    {
+        var scheme = new Microsoft.OpenApi.OpenApiSecuritySchemeReference("oauth2", doc);
+        return new Microsoft.OpenApi.OpenApiSecurityRequirement { { scheme, new List<string>() } };
+    });
+});
+
 builder.Services.AddReverseProxy()
     .LoadFromConfig(builder.Configuration.GetSection("ReverseProxy"));
 
@@ -54,12 +73,28 @@ builder.Services.AddAuthentication(options =>
     };
     options.Events = new Microsoft.AspNetCore.Authentication.JwtBearer.JwtBearerEvents
     {
+        OnAuthenticationFailed = context =>
+        {
+            Console.WriteLine($"AUTH FAILED: {context.Exception.Message}");
+            return Task.CompletedTask;
+        },
+        OnChallenge = context =>
+        {
+            Serilog.Log.Warning("ON CHALLENGE: {Error} {ErrorDescription}", context.Error, context.ErrorDescription);
+            return Task.CompletedTask;
+        },
         OnTokenValidated = context =>
         {
             var claimsIdentity = context.Principal?.Identity as System.Security.Claims.ClaimsIdentity;
-            if (claimsIdentity == null) return Task.CompletedTask;
+            if (claimsIdentity == null)
+            {
+                Serilog.Log.Warning("TOKEN VALIDATED but claimsIdentity is null");
+                return Task.CompletedTask;
+            }
 
             var realmAccess = context.Principal?.FindFirst("realm_access")?.Value;
+            Serilog.Log.Information("TOKEN VALIDATED. realm_access: {RealmAccess}", realmAccess);
+
             if (realmAccess != null)
             {
                 var parsed = System.Text.Json.JsonDocument.Parse(realmAccess);
@@ -67,9 +102,11 @@ builder.Services.AddAuthentication(options =>
                 {
                     foreach (var role in roles.EnumerateArray())
                     {
+                        var roleName = role.GetString()!;
+                        Serilog.Log.Information("ADDING ROLE: {Role}", roleName);
                         claimsIdentity.AddClaim(new System.Security.Claims.Claim(
                             System.Security.Claims.ClaimTypes.Role,
-                            role.GetString()!));
+                            roleName));
                     }
                 }
             }
@@ -86,7 +123,15 @@ builder.Services.AddScoped<CacheService>();
 builder.Services.AddSignalR();
 builder.Services.AddScoped<NotificationService>();
 builder.Services.AddAuthorization();
-
+builder.Services.AddCors(options =>
+{
+    options.AddDefaultPolicy(policy =>
+    {
+        policy.WithOrigins("http://localhost:5043")
+              .AllowAnyHeader()
+              .AllowAnyMethod();
+    });
+});
 
 
 var app = builder.Build();
@@ -102,10 +147,14 @@ using (var scope = app.Services.CreateScope())
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
-    app.UseSwaggerUI();
+    app.UseSwaggerUI(c =>
+    {
+        c.OAuthClientId(builder.Configuration["Keycloak:Audience"]);
+    });
 }
 
 app.UseHttpsRedirection();
+app.UseCors();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapReverseProxy();

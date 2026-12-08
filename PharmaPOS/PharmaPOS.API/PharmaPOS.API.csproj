@@ -30,8 +30,8 @@
 
 	<ItemGroup>
 		<ProjectReference Include="..\PharmaPOS.Infrastructure\PharmaPOS.Infrastructure.csproj" />
-		<PackageReference Include="MassTransit" Version="8.3.6" />
-		<PackageReference Include="MassTransit.RabbitMQ" Version="8.3.6" />
+		<PackageReference Include="MassTransit" Version="9.2.3" />
+		<PackageReference Include="MassTransit.RabbitMQ" Version="9.2.3" />
 	</ItemGroup>
 
 </Project>
