@@ -2,7 +2,7 @@
 
 A pharmacy point-of-sale REST API built with **ASP.NET Core Web API** and **Entity Framework Core**. It syncs users from employee events published over **RabbitMQ** and exposes admin-only endpoints protected by **Keycloak** JWT authentication.
 
-Part of the [PharmaPOS System](https://github.com/ma7moud3zim/PharmaPOS-System), together with [EmployeeAdminPortal](https://github.com/ma7moud3zim/EmployeeAdminPortal).
+Part of the [PharmaPOS System](https://github.com/MahmoudAyta/PharmaPOS-System), together with [EmployeeAdminPortal](https://github.com/MahmoudAyta/EmployeeAdminPortal).
 
 ## Features
 
