@@ -20,16 +20,25 @@ public class EmployeeCreatedConsumer : IConsumer<EmployeeCreatedEvent>
 
     public async Task Consume(ConsumeContext<EmployeeCreatedEvent> context)
     {
-        _logger.LogInformation("Received EmployeeCreatedEvent for {Email}", context.Message.Email);
+        var msg = context.Message;
+        _logger.LogInformation("Received EmployeeCreatedEvent for {Email}", msg.Email);
 
-        if (!Enum.TryParse<UserRole>(context.Message.Role, true, out var role))
+        if (!Enum.TryParse<UserRole>(msg.Role, true, out var role))
             role = UserRole.Cashier;
+
+        var existing = _context.Users.FirstOrDefault(u => u.Id == msg.Id || u.Email == msg.Email);
+        if (existing is not null)
+        {
+            _logger.LogWarning("User for {Email} already exists, skipping create", msg.Email);
+            return;
+        }
 
         var user = new User
         {
-            FullName = context.Message.FullName,
-            Email = context.Message.Email,
-            PhoneNumber = context.Message.PhoneNumber,
+            Id = msg.Id,
+            FullName = msg.FullName,
+            Email = msg.Email,
+            PhoneNumber = msg.PhoneNumber,
             Role = role,
             PasswordHash = string.Empty,
             IsActive = true
@@ -38,7 +47,7 @@ public class EmployeeCreatedConsumer : IConsumer<EmployeeCreatedEvent>
         await _context.Users.AddAsync(user);
         await _context.SaveChangesAsync();
 
-        _logger.LogInformation("User created in PharmaPOS for employee {Email}", context.Message.Email);
+        _logger.LogInformation("User created in PharmaPOS for employee {Email}", msg.Email);
     }
 }
 
@@ -57,7 +66,8 @@ public class EmployeeDeletedConsumer : IConsumer<EmployeeDeletedEvent>
     {
         _logger.LogInformation("Received EmployeeDeletedEvent for {Email}", context.Message.Email);
 
-        var user = _context.Users.FirstOrDefault(u => u.Email == context.Message.Email);
+        var user = _context.Users.FirstOrDefault(u => u.Id == context.Message.Id)
+           ?? _context.Users.FirstOrDefault(u => u.Email == context.Message.Email);
         if (user is null) return;
 
         user.IsActive = false;
@@ -83,16 +93,22 @@ public class EmployeeUpdatedConsumer : IConsumer<EmployeeUpdatedEvent>
         var msg = context.Message;
         _logger.LogInformation("Received EmployeeUpdatedEvent for {Email}", msg.Email);
 
-        var user = _context.Users.FirstOrDefault(u => u.Email == msg.Email);
-        if (user is null) return;
+        var user = _context.Users.FirstOrDefault(u => u.Id == msg.Id)
+                   ?? _context.Users.FirstOrDefault(u => u.Email == msg.Email);
+        if (user is null)
+        {
+            _logger.LogWarning("No user found for employee {Id}", msg.Id);
+            return;
+        }
+
+        if (Enum.TryParse<UserRole>(msg.Role, true, out var role))
+            user.Role = role;
 
         user.FullName = msg.FullName;
         user.Email = msg.Email;
         user.PhoneNumber = msg.PhoneNumber;
-        if (Enum.TryParse<UserRole>(msg.Role, true, out var role))
-            user.Role = role;
 
         await _context.SaveChangesAsync();
-        _logger.LogInformation("User updated in PharmaPOS for {Email}", msg.Email);
+        _logger.LogInformation("User updated in PharmaPOS for employee {Email}", msg.Email);
     }
 }
