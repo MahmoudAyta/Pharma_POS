@@ -1,4 +1,5 @@
 ﻿using MassTransit;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Logging;
 using PharmaPOS.Contracts.Events;
 using PharmaPOS.Domain.Entities;
@@ -26,9 +27,24 @@ public class EmployeeCreatedConsumer : IConsumer<EmployeeCreatedEvent>
         if (!Enum.TryParse<UserRole>(msg.Role, true, out var role))
             role = UserRole.Cashier;
 
-        var existing = _context.Users.FirstOrDefault(u => u.Id == msg.Id || u.Email == msg.Email);
+        var existing = _context.Users
+       .IgnoreQueryFilters()
+       .FirstOrDefault(u => u.Id == msg.Id || u.Email == msg.Email);
+
         if (existing is not null)
         {
+            if (existing.IsDeleted)
+            {
+                existing.IsDeleted = false;
+                existing.IsActive = true;
+                existing.FullName = msg.FullName;
+                existing.PhoneNumber = msg.PhoneNumber;
+                existing.Role = role;
+                await _context.SaveChangesAsync();
+                _logger.LogInformation("Restored deleted user for {Email}", msg.Email);
+                return;
+            }
+
             _logger.LogWarning("User for {Email} already exists, skipping create", msg.Email);
             return;
         }

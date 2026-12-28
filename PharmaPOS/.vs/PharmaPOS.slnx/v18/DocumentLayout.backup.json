@@ -3,6 +3,10 @@
   "WorkspaceRootPath": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{44F2ED9B-E03D-4D62-9D36-812A2FCF066F}|PharmaPOS.Infrastructure\\PharmaPOS.Infrastructure.csproj|e:\\#mine\\ptojects\\pharma - point of sale\\pharmapos\\pharmapos.infrastructure\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{44F2ED9B-E03D-4D62-9D36-812A2FCF066F}|PharmaPOS.Infrastructure\\PharmaPOS.Infrastructure.csproj|solutionrelative:pharmapos.infrastructure\\dependencyinjection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{44F2ED9B-E03D-4D62-9D36-812A2FCF066F}|PharmaPOS.Infrastructure\\PharmaPOS.Infrastructure.csproj|e:\\#mine\\ptojects\\pharma - point of sale\\pharmapos\\pharmapos.infrastructure\\messaging\\consumers\\employeecreatedconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{44F2ED9B-E03D-4D62-9D36-812A2FCF066F}|PharmaPOS.Infrastructure\\PharmaPOS.Infrastructure.csproj|solutionrelative:pharmapos.infrastructure\\messaging\\consumers\\employeecreatedconsumer.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -30,11 +34,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 15,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "Program.cs",
               "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.API\\Program.cs",
               "RelativeDocumentMoniker": "PharmaPOS.API\\Program.cs",
@@ -48,7 +52,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "launchSettings.json",
               "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.API\\Properties\\launchSettings.json",
               "RelativeDocumentMoniker": "PharmaPOS.API\\Properties\\launchSettings.json",
@@ -58,35 +62,6 @@
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
               "WhenOpened": "2026-10-14T03:51:00.282Z",
               "IsPinned": true,
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "EmployeeEvents.cs",
-              "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
-              "RelativeDocumentMoniker": "PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
-              "ToolTip": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
-              "RelativeToolTip": "PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-26T08:13:51.169Z",
-              "EditorCaption": "",
-              "OwnerCaption": "%2"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "EmployeeCreatedConsumer.cs",
-              "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
-              "RelativeDocumentMoniker": "PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
-              "ToolTip": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
-              "RelativeToolTip": "PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
-              "ViewState": "AgIAAA8AAAAAAAAAAAAYwD8AAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-10-14T04:14:28.033Z",
-              "EditorCaption": "",
               "OwnerCaption": "%2"
             },
             {
@@ -143,7 +118,47 @@
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "DependencyInjection.cs",
+              "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Infrastructure\\DependencyInjection.cs",
+              "RelativeDocumentMoniker": "PharmaPOS.Infrastructure\\DependencyInjection.cs",
+              "ToolTip": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Infrastructure\\DependencyInjection.cs",
+              "RelativeToolTip": "PharmaPOS.Infrastructure\\DependencyInjection.cs",
+              "ViewState": "AgIAACUAAAAAAAAAAAAgwD0AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T08:15:22.487Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 3,
+              "Title": "EmployeeEvents.cs",
+              "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
+              "RelativeDocumentMoniker": "PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
+              "ToolTip": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
+              "RelativeToolTip": "PharmaPOS.Contracts\\Events\\EmployeeEvents.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABoAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-26T08:13:51.169Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "EmployeeCreatedConsumer.cs",
+              "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
+              "RelativeDocumentMoniker": "PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
+              "ToolTip": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
+              "RelativeToolTip": "PharmaPOS.Infrastructure\\Messaging\\Consumers\\EmployeeCreatedConsumer.cs",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAYwCUAAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-10-14T04:14:28.033Z",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
               "Title": "Discount.cs",
               "DocumentMoniker": "E:\\#Mine\\Ptojects\\Pharma - Point Of Sale\\PharmaPOS\\PharmaPOS.Domain\\Entities\\Discount.cs",
               "RelativeDocumentMoniker": "PharmaPOS.Domain\\Entities\\Discount.cs",
