@@ -1644,8 +1644,8 @@
         "dependencies": {
           "Hangfire.AspNetCore": "1.8.25",
           "Hangfire.SqlServer": "1.8.25",
-          "MassTransit": "9.2.3",
-          "MassTransit.RabbitMQ": "9.2.3",
+          "MassTransit": "8.1.0",
+          "MassTransit.RabbitMQ": "8.1.0",
           "Microsoft.EntityFrameworkCore": "10.0.10",
           "Microsoft.EntityFrameworkCore.SqlServer": "10.0.10",
           "PharmaPOS.Contracts": "1.0.0",

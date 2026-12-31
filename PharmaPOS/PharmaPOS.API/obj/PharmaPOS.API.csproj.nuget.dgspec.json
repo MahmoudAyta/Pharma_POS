@@ -1337,11 +1337,11 @@
             },
             "MassTransit": {
               "target": "Package",
-              "version": "[9.2.3, )"
+              "version": "[8.1.0, )"
             },
             "MassTransit.RabbitMQ": {
               "target": "Package",
-              "version": "[9.2.3, )"
+              "version": "[8.1.0, )"
             },
             "Microsoft.EntityFrameworkCore": {
               "target": "Package",

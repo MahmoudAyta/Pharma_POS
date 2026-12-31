@@ -1,12 +1,11 @@
+using FluentValidation;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.EntityFrameworkCore;
 using PharmaPOS.API.Services;
 using PharmaPOS.Infrastructure;
 using PharmaPOS.Infrastructure.Data;
 using PharmaPOS.Infrastructure.Seeders;
 using Serilog;
-using FluentValidation;
-using Microsoft.Extensions.Caching.StackExchangeRedis;
-using Yarp.ReverseProxy;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
@@ -64,6 +63,8 @@ builder.Services.AddAuthentication(options =>
 .AddJwtBearer(options =>
 {
     options.Authority = builder.Configuration["Keycloak:Authority"];
+    var metadata = builder.Configuration["Keycloak:MetadataAddress"];
+    if (!string.IsNullOrEmpty(metadata)) options.MetadataAddress = metadata;
     options.Audience = builder.Configuration["Keycloak:Audience"];
     options.RequireHttpsMetadata = false;
     options.TokenValidationParameters = new Microsoft.IdentityModel.Tokens.TokenValidationParameters
@@ -135,6 +136,13 @@ builder.Services.AddCors(options =>
 
 
 var app = builder.Build();
+
+// Seed the databse on Development
+if (app.Environment.IsDevelopment())
+{
+    using var scope = app.Services.CreateScope();
+    scope.ServiceProvider.GetRequiredService<PharmaPOSDbContext>().Database.Migrate();
+}
 
 // Seed database on startup
 using (var scope = app.Services.CreateScope())
